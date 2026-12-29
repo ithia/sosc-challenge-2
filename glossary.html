@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glossary — Git Navigator</title>
-  <meta name="description" content="Every GitHub word you keep hearing, explained in plain English with simple analogies.">
+  <meta name="description" content="GitHub words in plain English: search 23 essential terms like repository, branch, commit, pull request and checks, each with a simple everyday analogy.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/glossary.css">
   <script src="js/main.js" defer></script>
+  <script src="js/glossary.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -49,19 +51,96 @@
   </header>
 
   <main id="main">
-    <section class="page-shell">
+
+    <!-- ============ Page intro ============ -->
+    <section class="glossary-hero">
       <div class="container">
-        <div class="stub">
-          <span class="eyebrow">Coming in a later step</span>
-          <h1>Glossary</h1>
-          <p>
-            This page will hold a searchable glossary of essential GitHub terms &mdash; each with a
-            one-line meaning, an everyday analogy and a note on where you will see it.
-          </p>
-          <a class="btn btn--secondary" href="index.html">&larr; Back to home</a>
+        <span class="eyebrow">Glossary</span>
+        <h1>GitHub words, in plain English</h1>
+        <p class="glossary-hero__lead">
+          Every term you&rsquo;ll meet on Git Navigator and beyond, explained in one simple sentence
+          with an everyday analogy. Search for a word, or browse by category.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Search, filters and terms ============ -->
+    <section class="glossary-section" aria-labelledby="glossary-heading">
+      <div class="container">
+        <h2 class="visually-hidden" id="glossary-heading">Browse all terms</h2>
+
+        <div class="glossary-controls">
+          <div class="glossary-search">
+            <label class="glossary-search__label" for="glossary-search">Search the glossary</label>
+            <div class="glossary-search__box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.6-3.6"/>
+              </svg>
+              <input
+                type="search"
+                id="glossary-search"
+                name="glossary-search"
+                placeholder="Try &ldquo;branch&rdquo; or &ldquo;review&rdquo;"
+                autocomplete="off"
+                spellcheck="false"
+                aria-controls="glossary-grid">
+            </div>
+          </div>
+
+          <div class="glossary-filters" id="glossary-filters" role="group" aria-label="Filter terms by category">
+            <button class="filter-chip" type="button" data-category="All" aria-pressed="true">All <span class="filter-chip__count"></span></button>
+            <button class="filter-chip" type="button" data-category="Basics" aria-pressed="false">Basics <span class="filter-chip__count"></span></button>
+            <button class="filter-chip" type="button" data-category="Making changes" aria-pressed="false">Making changes <span class="filter-chip__count"></span></button>
+            <button class="filter-chip" type="button" data-category="Working together" aria-pressed="false">Working together <span class="filter-chip__count"></span></button>
+          </div>
+        </div>
+
+        <div class="glossary-status-row">
+          <p class="glossary-status" id="glossary-status" role="status"></p>
+          <button class="glossary-reset" type="button" id="glossary-reset" hidden>Clear search and filters</button>
+        </div>
+
+        <div class="glossary-grid" id="glossary-grid"></div>
+
+        <div class="glossary-empty" id="glossary-empty" hidden>
+          <span class="glossary-empty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.6-3.6"/>
+              <path d="M8.5 11h5"/>
+            </svg>
+          </span>
+          <h2>No terms found</h2>
+          <p id="glossary-empty-text">No terms match your search.</p>
+          <button class="btn btn--secondary btn--small" type="button" id="glossary-empty-clear">Clear search and filters</button>
+        </div>
+
+        <noscript>
+          <p class="section-note">Turn on JavaScript to search and filter the glossary.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ============ Next step ============ -->
+    <section class="glossary-cta" aria-labelledby="glossary-next-heading">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band__copy">
+            <h2 id="glossary-next-heading">Words make more sense in context</h2>
+            <p>See Code, Issues, Pull requests and Actions in a pretend repository &mdash; then follow a change from first edit to merged pull request.</p>
+          </div>
+          <a class="btn btn--light" href="explore.html">
+            Explore GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">

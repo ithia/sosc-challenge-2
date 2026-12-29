@@ -1,0 +1,421 @@
+/* ============================================================
+   Git Navigator — glossary.css
+   Styles for glossary.html: page intro, search box, category
+   filters, term cards and the "no results" state.
+   ============================================================ */
+
+:root {
+  --purple-dark: #6639ba;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Page intro ---------- */
+
+.glossary-hero {
+  padding: 48px 0 12px;
+  background:
+    radial-gradient(820px 340px at 88% 0%, rgba(9, 105, 218, 0.1), transparent 62%),
+    radial-gradient(620px 300px at 4% 100%, rgba(130, 80, 223, 0.07), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+}
+
+.glossary-hero h1 {
+  max-width: 16ch;
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 4.4vw, 2.9rem);
+}
+
+.glossary-hero__lead {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+}
+
+/* ---------- Controls: search + category filters ---------- */
+
+.glossary-section {
+  padding-top: 28px;
+}
+
+.glossary-controls {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.glossary-search__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.glossary-search__box {
+  position: relative;
+}
+
+.glossary-search__box > svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.glossary-search input {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s ease;
+}
+
+.glossary-search input::placeholder {
+  color: #6e7781;
+  opacity: 1;
+}
+
+.glossary-search input:hover {
+  border-color: #b8c2cc;
+}
+
+.glossary-search input:focus-visible {
+  border-color: var(--blue);
+  outline: 3px solid rgba(9, 105, 218, 0.35);
+  outline-offset: 1px;
+}
+
+.glossary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-chip:hover {
+  background: var(--surface-muted);
+  border-color: #b8c2cc;
+}
+
+.filter-chip[data-category="Basics"]::before,
+.filter-chip[data-category="Making changes"]::before,
+.filter-chip[data-category="Working together"]::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.filter-chip[data-category="Basics"]::before {
+  background: var(--blue);
+}
+
+.filter-chip[data-category="Making changes"]::before {
+  background: var(--green);
+}
+
+.filter-chip[data-category="Working together"]::before {
+  background: var(--purple);
+}
+
+.filter-chip__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.filter-chip[aria-pressed="true"]:hover {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.filter-chip[aria-pressed="true"]::before {
+  background: #fff;
+}
+
+.filter-chip[aria-pressed="true"] .filter-chip__count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Result count + "clear" link */
+
+.glossary-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+
+.glossary-status {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.glossary-reset {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--blue-dark);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.glossary-reset:hover {
+  color: var(--blue);
+}
+
+/* ---------- Term cards ---------- */
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.term-card {
+  --term-accent: var(--blue);
+  --term-soft: var(--blue-soft);
+  --term-ink: var(--blue-dark);
+
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--term-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.term-card--green {
+  --term-accent: var(--green);
+  --term-soft: var(--green-soft);
+  --term-ink: var(--green-dark);
+}
+
+.term-card--purple {
+  --term-accent: var(--purple);
+  --term-soft: var(--purple-soft);
+  --term-ink: var(--purple-dark);
+}
+
+.term-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.term-card__term {
+  margin: 0;
+  font-size: 1.18rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.term-card__also {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.term-chip {
+  flex: none;
+  margin-top: 1px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--term-soft);
+  color: var(--term-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.term-card__meaning {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.term-card__analogy {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.term-card__label {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.term-card__where {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.term-card__where svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+}
+
+.term-card__where strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Empty state ---------- */
+
+.glossary-empty {
+  padding: 36px 24px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.glossary-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+}
+
+.glossary-empty__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.glossary-empty h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+.glossary-empty p {
+  max-width: 46ch;
+  margin: 0 auto 18px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Closing call to action ---------- */
+
+.glossary-cta {
+  padding-top: 56px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 760px) {
+  .glossary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .glossary-hero {
+    padding-top: 32px;
+  }
+
+  .glossary-controls {
+    padding: 14px;
+  }
+
+  .term-card {
+    padding: 16px 16px 14px;
+  }
+
+  .glossary-empty {
+    padding: 28px 18px;
+  }
+
+  .glossary-cta {
+    padding-top: 48px;
+  }
+}
