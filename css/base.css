@@ -423,13 +423,16 @@ kbd {
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 2px 18px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .site-footer__links a {
+  /* 2px of padding gives each link a comfortable 24px tap target. */
+  display: inline-block;
+  padding: 2px 0;
   color: var(--text-muted);
   text-decoration: none;
 }

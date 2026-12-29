@@ -269,6 +269,7 @@
 .px-coach__link {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   gap: 5px;
   color: var(--blue-dark);
   font-size: 0.85rem;
