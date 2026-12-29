@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Explore GitHub — Git Navigator</title>
-  <meta name="description" content="An interactive, beginner-friendly tour of GitHub's main sections: Code, Issues, Pull requests and Actions.">
+  <meta name="description" content="Click around a pretend GitHub repository to learn what Code, Issues, Pull requests and Actions are for — and what Conversation, Commits, Checks and Files changed do inside a pull request.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/explore.css">
   <script src="js/main.js" defer></script>
+  <script src="js/explore.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -49,20 +51,629 @@
   </header>
 
   <main id="main">
-    <section class="page-shell">
+
+    <!-- ============ Page intro ============ -->
+    <section class="explore-hero">
       <div class="container">
-        <div class="stub">
-          <span class="eyebrow">Coming next</span>
-          <h1>Explore GitHub</h1>
-          <p>
-            This page will hold the interactive mock repository: Code, Issues, Pull requests and Actions,
-            plus a close look at what lives inside a pull request &mdash; Conversation, Commits, Checks
-            and Files changed.
-          </p>
-          <a class="btn btn--secondary" href="index.html">&larr; Back to home</a>
+        <span class="eyebrow">Explore GitHub</span>
+        <h1>A pretend repository you can click around</h1>
+        <p class="explore-hero__lead">
+          This is a made-up project called <strong>octo-learn / hello-github</strong>. Use its tabs to
+          see what each part of GitHub is for. Nothing here is real, so nothing can break.
+        </p>
+        <nav class="explore-jumps" aria-label="On this page">
+          <a href="#explorer"><span aria-hidden="true">1</span> The four main tabs</a>
+          <a href="#pull-request-tabs"><span aria-hidden="true">2</span> Inside a pull request</a>
+          <a href="#quiz"><span aria-hidden="true">3</span> Quick quiz</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ Part 1: The four main tabs ============ -->
+    <section class="explore-section" id="explorer" aria-labelledby="explorer-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Part 1</span>
+          <h2 id="explorer-heading">The four main tabs</h2>
+          <p>Click a tab in the pretend repository. The card beside it explains what that section is really for.</p>
+        </div>
+
+        <div class="explorer-layout">
+          <div class="explorer-demo">
+            <div class="repo-window" role="group" aria-label="Pretend repository: octo-learn / hello-github">
+
+              <div class="repo-head">
+                <svg class="repo-head__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/>
+                  <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/>
+                  <path d="M9 7.5h6"/>
+                </svg>
+                <span class="repo-head__name"><span class="repo-head__owner">octo-learn</span> / <strong>hello-github</strong></span>
+                <span class="pill pill--public">Public</span>
+              </div>
+
+              <div class="repo-tabs" id="section-tablist" role="tablist" aria-label="Repository sections">
+                <button class="repo-tab" type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="true" data-tab="code">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M8 7l-5 5 5 5"/>
+                    <path d="M16 7l5 5-5 5"/>
+                    <path d="M13.5 4l-3 16"/>
+                  </svg>
+                  Code
+                </button>
+                <button class="repo-tab" type="button" role="tab" id="tab-issues" aria-controls="panel-issues" aria-selected="false" tabindex="-1" data-tab="issues">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+                  </svg>
+                  Issues <span class="repo-tab__count" aria-hidden="true">3</span><span class="visually-hidden">, 3 open</span>
+                </button>
+                <button class="repo-tab" type="button" role="tab" id="tab-pull-requests" aria-controls="panel-pull-requests" aria-selected="false" tabindex="-1" data-tab="pull-requests">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="6" cy="5" r="2.2"/>
+                    <circle cx="6" cy="19" r="2.2"/>
+                    <circle cx="18" cy="19" r="2.2"/>
+                    <path d="M6 7.2v9.6"/>
+                    <path d="M18 16.8V9.5a3 3 0 0 0-3-3h-3.4"/>
+                    <path d="M13.4 4.2l-2.2 2.3 2.2 2.3"/>
+                  </svg>
+                  Pull requests <span class="repo-tab__count" aria-hidden="true">2</span><span class="visually-hidden">, 2 open</span>
+                </button>
+                <button class="repo-tab" type="button" role="tab" id="tab-actions" aria-controls="panel-actions" aria-selected="false" tabindex="-1" data-tab="actions">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/>
+                  </svg>
+                  Actions
+                </button>
+              </div>
+
+              <!-- Code panel -->
+              <div class="repo-panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" tabindex="0">
+                <div class="mock-toolbar" aria-hidden="true">
+                  <span class="branch-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <circle cx="6" cy="5" r="2.2"/>
+                      <circle cx="6" cy="19" r="2.2"/>
+                      <circle cx="18" cy="8" r="2.2"/>
+                      <path d="M6 7.2v9.6"/>
+                      <path d="M18 10.2c0 3.2-2.6 4.8-6 4.8H6"/>
+                    </svg>
+                    main
+                  </span>
+                  <span class="mock-toolbar__spacer"></span>
+                  <span class="ghost-btn mock-optional">Go to file</span>
+                  <span class="ghost-btn">Add file</span>
+                  <span class="ghost-btn ghost-btn--green">Code</span>
+                </div>
+
+                <div class="commit-strip">
+                  <span class="avatar avatar--green" aria-hidden="true">M</span>
+                  <span class="commit-strip__who"><strong>Maya</strong> updated the README</span>
+                  <span class="commit-strip__meta">2 days ago &middot; 12 commits</span>
+                </div>
+
+                <ul class="file-list">
+                  <li class="file-row">
+                    <svg class="file-row__icon file-row__icon--folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    </svg>
+                    <span class="file-row__main"><strong>docs</strong><small>Guides for new contributors</small></span>
+                    <span class="file-row__time">last week</span>
+                  </li>
+                  <li class="file-row">
+                    <svg class="file-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                      <path d="M14 3v5h5"/>
+                    </svg>
+                    <span class="file-row__main"><strong>README.md</strong><small>How to get started with this project</small></span>
+                    <span class="file-row__time">2 days ago</span>
+                  </li>
+                  <li class="file-row">
+                    <svg class="file-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                      <path d="M14 3v5h5"/>
+                    </svg>
+                    <span class="file-row__main"><strong>CONTRIBUTING.md</strong><small>How to help out</small></span>
+                    <span class="file-row__time">5 days ago</span>
+                  </li>
+                  <li class="file-row">
+                    <svg class="file-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                      <path d="M14 3v5h5"/>
+                    </svg>
+                    <span class="file-row__main"><strong>index.html</strong><small>The project&rsquo;s home page</small></span>
+                    <span class="file-row__time">last week</span>
+                  </li>
+                  <li class="file-row">
+                    <svg class="file-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                      <path d="M14 3v5h5"/>
+                    </svg>
+                    <span class="file-row__main"><strong>styles.css</strong><small>Colours and layout</small></span>
+                    <span class="file-row__time">last week</span>
+                  </li>
+                </ul>
+
+                <p class="mock-note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/>
+                    <path d="M13.5 6.5l3 3"/>
+                  </svg>
+                  <span>To edit a file: click its name, then click the <strong>pencil icon</strong> near the top right.</span>
+                </p>
+              </div>
+
+              <!-- Issues panel -->
+              <div class="repo-panel" id="panel-issues" role="tabpanel" aria-labelledby="tab-issues" tabindex="0" hidden>
+                <div class="mock-toolbar" aria-hidden="true">
+                  <span class="ghost-btn">Open <strong>3</strong></span>
+                  <span class="ghost-btn mock-optional">Closed <strong>1</strong></span>
+                  <span class="mock-toolbar__spacer"></span>
+                  <span class="ghost-btn ghost-btn--green">New issue</span>
+                </div>
+
+                <ul class="item-list">
+                  <li class="item-row">
+                    <span class="item-row__status item-row__status--issue">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title">
+                        <strong>Fix typo in the setup guide</strong>
+                        <span class="label label--green">good first issue</span>
+                        <span class="label label--blue">documentation</span>
+                      </p>
+                      <p class="item-row__meta">#21 opened 3 days ago by Sam &middot; 2 comments</p>
+                    </div>
+                  </li>
+                  <li class="item-row">
+                    <span class="item-row__status item-row__status--issue">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title">
+                        <strong>Add a dark mode toggle</strong>
+                        <span class="label label--purple">enhancement</span>
+                      </p>
+                      <p class="item-row__meta">#18 opened last week by Alex &middot; 5 comments</p>
+                    </div>
+                  </li>
+                  <li class="item-row">
+                    <span class="item-row__status item-row__status--issue">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title">
+                        <strong>Broken link on the home page</strong>
+                        <span class="label label--red">bug</span>
+                      </p>
+                      <p class="item-row__meta">#14 opened 2 weeks ago by Priya &middot; 1 comment</p>
+                    </div>
+                  </li>
+                </ul>
+
+                <p class="mock-note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span>Issues are tasks, not changes. To fix one, comment to say you&rsquo;ll take it, then make the edit in the <strong>Code</strong> tab.</span>
+                </p>
+              </div>
+
+              <!-- Pull requests panel -->
+              <div class="repo-panel" id="panel-pull-requests" role="tabpanel" aria-labelledby="tab-pull-requests" tabindex="0" hidden>
+                <div class="mock-toolbar" aria-hidden="true">
+                  <span class="ghost-btn">Open <strong>2</strong></span>
+                  <span class="ghost-btn mock-optional">Closed <strong>1</strong></span>
+                  <span class="mock-toolbar__spacer"></span>
+                  <span class="ghost-btn ghost-btn--green">New pull request</span>
+                </div>
+
+                <ul class="item-list">
+                  <li class="item-row">
+                    <span class="item-row__status item-row__status--pr">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="6" cy="5" r="2.2"/>
+                        <circle cx="6" cy="19" r="2.2"/>
+                        <circle cx="18" cy="19" r="2.2"/>
+                        <path d="M6 7.2v9.6"/>
+                        <path d="M18 16.8V9.5a3 3 0 0 0-3-3h-3.4"/>
+                        <path d="M13.4 4.2l-2.2 2.3 2.2 2.3"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Add a setup checklist to README</strong></p>
+                      <p class="item-row__meta">#12 opened 2 days ago by You &middot; 2 commits &middot; 3 checks passed</p>
+                    </div>
+                  </li>
+                  <li class="item-row">
+                    <span class="item-row__status item-row__status--merged">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="6" cy="5" r="2.2"/>
+                        <circle cx="6" cy="19" r="2.2"/>
+                        <circle cx="18" cy="19" r="2.2"/>
+                        <path d="M6 7.2v9.6"/>
+                        <path d="M6 8c0 4 2.8 6 6.5 6H18v2.8"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title">
+                        <strong>Update the contributing guide</strong>
+                        <span class="label label--purple">merged</span>
+                      </p>
+                      <p class="item-row__meta">#9 merged last week by Sam &middot; from update-contributing into main</p>
+                    </div>
+                  </li>
+                </ul>
+
+                <div class="mock-next">
+                  <p><strong>Pull request #12 is open and waiting for review.</strong> Look inside it to see the four tabs every pull request has.</p>
+                  <a class="mock-next__link" href="#pull-request-tabs">Open pull request #12 <span aria-hidden="true">&darr;</span></a>
+                </div>
+              </div>
+
+              <!-- Actions panel -->
+              <div class="repo-panel" id="panel-actions" role="tabpanel" aria-labelledby="tab-actions" tabindex="0" hidden>
+                <div class="mock-toolbar" aria-hidden="true">
+                  <span class="ghost-btn">All workflows</span>
+                  <span class="mock-toolbar__spacer"></span>
+                  <span class="ghost-btn mock-optional">Filter runs</span>
+                </div>
+
+                <ul class="item-list">
+                  <li class="item-row">
+                    <span class="item-row__status item-row__status--pass">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8.5 12.2l2.4 2.4 4.6-5"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Run tests</strong> <span class="label label--green">passed</span></p>
+                      <p class="item-row__meta">Triggered by pull request #12 &middot; finished in 1m 12s</p>
+                    </div>
+                  </li>
+                  <li class="item-row">
+                    <span class="item-row__status item-row__status--running">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7.5V12l3 2"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Deploy preview</strong> <span class="label label--yellow">in progress</span></p>
+                      <p class="item-row__meta">Triggered by a push to main &middot; running now</p>
+                    </div>
+                  </li>
+                  <li class="item-row">
+                    <span class="item-row__status item-row__status--pass">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8.5 12.2l2.4 2.4 4.6-5"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Greet new contributors</strong> <span class="label label--green">passed</span></p>
+                      <p class="item-row__meta">Triggered when someone opens an issue &middot; finished in 3s</p>
+                    </div>
+                  </li>
+                </ul>
+
+                <p class="mock-note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span>Each line is one workflow run. Click a run to read its log and see why it passed or failed.</span>
+                </p>
+              </div>
+            </div>
+
+            <details class="more-tabs">
+              <summary>What are Projects, Wiki, Insights and Settings?</summary>
+              <ul class="more-tabs__list">
+                <li><strong>Projects</strong><span>Planning boards that show what is being worked on, like a to-do board for the project.</span></li>
+                <li><strong>Wiki</strong><span>Longer how-to pages and notes, kept separate from the code files.</span></li>
+                <li><strong>Insights</strong><span>Charts and numbers about the project: who contributed, what changed and when.</span></li>
+                <li><strong>Settings</strong><span>Options for the repository. Most contributors never need this, and only maintainers can change it.</span></li>
+              </ul>
+            </details>
+          </div>
+
+          <aside class="explain-card" id="section-explain" aria-live="polite" aria-label="About the selected section"></aside>
         </div>
       </div>
     </section>
+
+    <!-- ============ Part 2: Inside a pull request ============ -->
+    <section class="explore-section" id="pull-request-tabs" aria-labelledby="pr-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Part 2</span>
+          <h2 id="pr-heading">Inside a pull request</h2>
+          <p>
+            Pull request #12 is open in the pretend repository. Each of its four tabs answers a different
+            question about the change. Click through them and watch the card beside it change too.
+          </p>
+        </div>
+
+        <div class="explorer-layout">
+          <div class="explorer-demo">
+            <div class="repo-window pr-window" role="group" aria-label="Pretend pull request number 12">
+
+              <div class="pr-head">
+                <div class="pr-head__title">
+                  <span class="pill pill--open">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <circle cx="6" cy="5" r="2.2"/>
+                      <circle cx="6" cy="19" r="2.2"/>
+                      <circle cx="18" cy="19" r="2.2"/>
+                      <path d="M6 7.2v9.6"/>
+                      <path d="M18 16.8V9.5a3 3 0 0 0-3-3h-3.4"/>
+                      <path d="M13.4 4.2l-2.2 2.3 2.2 2.3"/>
+                    </svg>
+                    Open
+                  </span>
+                  <h3>Add a setup checklist to README <span class="pr-head__num">#12</span></h3>
+                </div>
+                <p class="pr-head__meta">
+                  <span class="avatar avatar--blue" aria-hidden="true">Y</span>
+                  <strong>You</strong> want to merge
+                  <span class="branch-chip branch-chip--sm">add-setup-checklist</span> into
+                  <span class="branch-chip branch-chip--sm">main</span>
+                </p>
+              </div>
+
+              <div class="repo-tabs" id="pr-tablist" role="tablist" aria-label="Pull request tabs">
+                <button class="repo-tab" type="button" role="tab" id="tab-conversation" aria-controls="panel-conversation" aria-selected="true" data-tab="conversation">
+                  Conversation <span class="repo-tab__count" aria-hidden="true">2</span><span class="visually-hidden">, 2 comments</span>
+                </button>
+                <button class="repo-tab" type="button" role="tab" id="tab-commits" aria-controls="panel-commits" aria-selected="false" tabindex="-1" data-tab="commits">
+                  Commits <span class="repo-tab__count" aria-hidden="true">2</span><span class="visually-hidden">, 2 commits</span>
+                </button>
+                <button class="repo-tab" type="button" role="tab" id="tab-checks" aria-controls="panel-checks" aria-selected="false" tabindex="-1" data-tab="checks">
+                  Checks <span class="repo-tab__count" aria-hidden="true">3</span><span class="visually-hidden">, 3 checks</span>
+                </button>
+                <button class="repo-tab" type="button" role="tab" id="tab-files-changed" aria-controls="panel-files-changed" aria-selected="false" tabindex="-1" data-tab="files-changed">
+                  Files changed <span class="repo-tab__count" aria-hidden="true">2</span><span class="visually-hidden">, 2 files</span>
+                </button>
+              </div>
+
+              <!-- Conversation panel -->
+              <div class="repo-panel" id="panel-conversation" role="tabpanel" aria-labelledby="tab-conversation" tabindex="0">
+                <ol class="timeline">
+                  <li class="timeline__item">
+                    <span class="avatar avatar--blue" aria-hidden="true">Y</span>
+                    <div class="timeline__card">
+                      <p class="timeline__head"><strong>You</strong> commented 2 days ago</p>
+                      <p class="timeline__body">This adds a short setup checklist to the README so new contributors know where to start. Fixes #21.</p>
+                    </div>
+                  </li>
+                  <li class="timeline__item timeline__item--event">
+                    <span class="timeline__dot" aria-hidden="true"></span>
+                    <p><strong>You</strong> added 1 commit 2 days ago</p>
+                  </li>
+                  <li class="timeline__item">
+                    <span class="avatar avatar--green" aria-hidden="true">M</span>
+                    <div class="timeline__card timeline__card--review">
+                      <p class="timeline__head"><strong>Maya</strong> (maintainer) reviewed 1 day ago</p>
+                      <p class="timeline__body">&ldquo;This is really helpful, thank you! Could you also mention the Code tab in the checklist?&rdquo;</p>
+                    </div>
+                  </li>
+                  <li class="timeline__item timeline__item--event">
+                    <span class="timeline__dot" aria-hidden="true"></span>
+                    <p><strong>You</strong> added 1 commit 3 hours ago</p>
+                  </li>
+                  <li class="timeline__item timeline__item--event">
+                    <span class="timeline__dot" aria-hidden="true"></span>
+                    <p><strong>3 checks passed</strong> 3 hours ago</p>
+                  </li>
+                </ol>
+
+                <div class="comment-box" aria-hidden="true">
+                  <span class="comment-box__label">Add a comment</span>
+                  <span class="comment-box__field">Write a reply&hellip;</span>
+                  <span class="ghost-btn ghost-btn--blue">Comment</span>
+                </div>
+              </div>
+
+              <!-- Commits panel -->
+              <div class="repo-panel" id="panel-commits" role="tabpanel" aria-labelledby="tab-commits" tabindex="0" hidden>
+                <ul class="item-list">
+                  <li class="item-row">
+                    <span class="avatar avatar--blue" aria-hidden="true">Y</span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Mention the Code tab in the checklist</strong></p>
+                      <p class="item-row__meta">You committed 3 hours ago &middot; <code>b7e4d19</code></p>
+                    </div>
+                  </li>
+                  <li class="item-row">
+                    <span class="avatar avatar--blue" aria-hidden="true">Y</span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Add setup checklist to README</strong></p>
+                      <p class="item-row__meta">You committed 2 days ago &middot; <code>8f3c2a1</code></p>
+                    </div>
+                  </li>
+                </ul>
+
+                <p class="mock-note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 11v5"/>
+                    <path d="M12 7.5h.01"/>
+                  </svg>
+                  <span><strong>Newest first.</strong> The top commit is the fix you added after Maya&rsquo;s review. Nothing new was opened: the pull request simply picked it up.</span>
+                </p>
+              </div>
+
+              <!-- Checks panel -->
+              <div class="repo-panel" id="panel-checks" role="tabpanel" aria-labelledby="tab-checks" tabindex="0" hidden>
+                <div class="checks-summary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M8.5 12.2l2.4 2.4 4.6-5"/>
+                  </svg>
+                  <div class="checks-summary__text">
+                    <strong>All checks have passed</strong>
+                    <span>3 successful checks</span>
+                  </div>
+                </div>
+
+                <ul class="item-list">
+                  <li class="item-row item-row--compact">
+                    <span class="item-row__status item-row__status--pass">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8.5 12.2l2.4 2.4 4.6-5"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Run tests</strong></p>
+                      <p class="item-row__meta">Successful in 1m 12s</p>
+                    </div>
+                    <span class="ghost-btn ghost-btn--sm" aria-hidden="true">Details</span>
+                  </li>
+                  <li class="item-row item-row--compact">
+                    <span class="item-row__status item-row__status--pass">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8.5 12.2l2.4 2.4 4.6-5"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Check links</strong></p>
+                      <p class="item-row__meta">Successful in 20s</p>
+                    </div>
+                    <span class="ghost-btn ghost-btn--sm" aria-hidden="true">Details</span>
+                  </li>
+                  <li class="item-row item-row--compact">
+                    <span class="item-row__status item-row__status--pass">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8.5 12.2l2.4 2.4 4.6-5"/>
+                      </svg>
+                    </span>
+                    <div class="item-row__body">
+                      <p class="item-row__title"><strong>Preview build</strong></p>
+                      <p class="item-row__meta">Successful in 45s</p>
+                    </div>
+                    <span class="ghost-btn ghost-btn--sm" aria-hidden="true">Details</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Files changed panel -->
+              <div class="repo-panel" id="panel-files-changed" role="tabpanel" aria-labelledby="tab-files-changed" tabindex="0" hidden>
+                <div class="diff-summary">
+                  <span><strong>2 files changed</strong></span>
+                  <span class="diff-file__stats"><span class="plus">+7</span><span class="minus">&minus;1</span></span>
+                </div>
+
+                <div class="diff-file">
+                  <div class="diff-file__head">
+                    <span class="diff-file__name">README.md</span>
+                    <span class="diff-file__stats"><span class="plus">+6</span><span class="minus">&minus;0</span></span>
+                  </div>
+                  <div class="diff">
+                    <p class="diff__line"><span class="diff__sign"> </span><code># Hello GitHub</code></p>
+                    <p class="diff__line"><span class="diff__sign"> </span><code>A friendly starter project for new contributors.</code></p>
+                    <p class="diff__line diff__line--add"><span class="diff__sign">+</span><code>## Setup checklist</code></p>
+                    <p class="diff__line diff__line--add"><span class="diff__sign">+</span><code>1. Read this README.</code></p>
+                    <p class="diff__line diff__line--add"><span class="diff__sign">+</span><code>2. Open the Code tab and find a file.</code></p>
+                    <p class="diff__line diff__line--add"><span class="diff__sign">+</span><code>3. Pick an issue labelled &ldquo;good first issue&rdquo;.</code></p>
+                    <p class="diff__line diff__line--add"><span class="diff__sign">+</span><code>4. Comment on the issue to say you are working on it.</code></p>
+                    <p class="diff__line diff__line--add"><span class="diff__sign">+</span><code>5. Open a pull request when your change is ready.</code></p>
+                  </div>
+                </div>
+
+                <div class="diff-file">
+                  <div class="diff-file__head">
+                    <span class="diff-file__name">docs/setup-guide.md</span>
+                    <span class="diff-file__stats"><span class="plus">+1</span><span class="minus">&minus;1</span></span>
+                  </div>
+                  <div class="diff">
+                    <p class="diff__line"><span class="diff__sign"> </span><code>## Your first task</code></p>
+                    <p class="diff__line diff__line--del"><span class="diff__sign">&minus;</span><code>Open the Issues tab first.</code></p>
+                    <p class="diff__line diff__line--add"><span class="diff__sign">+</span><code>Open the Code tab first, then check Issues for a task.</code></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="explain-card explain-card--purple" id="pr-explain" aria-live="polite" aria-label="About the selected pull request tab"></aside>
+        </div>
+
+        <div class="pr-recap">
+          <p class="pr-recap__title">Pull request tabs at a glance</p>
+          <dl class="pr-recap__grid">
+            <div>
+              <dt>Conversation</dt>
+              <dd>What did people say, and what happened?</dd>
+            </div>
+            <div>
+              <dt>Commits</dt>
+              <dd>Which save points are included?</dd>
+            </div>
+            <div>
+              <dt>Checks</dt>
+              <dd>Did the automatic tests pass?</dd>
+            </div>
+            <div>
+              <dt>Files changed</dt>
+              <dd>What exactly is different?</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Part 3: Quick quiz ============ -->
+    <section class="explore-section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <span class="eyebrow">Part 3</span>
+          <h2 id="quiz-heading">Quick check: where would you go?</h2>
+          <p>Four everyday situations, three choices each. Pick an answer to see if you&rsquo;re right &mdash; getting one wrong is fine, that&rsquo;s what this page is for.</p>
+        </div>
+
+        <div class="quiz" id="quiz-app"></div>
+        <noscript>
+          <p class="section-note">Turn on JavaScript to try the quiz.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ============ Next step ============ -->
+    <section class="explore-section" aria-labelledby="explore-next-heading">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band__copy">
+            <h2 id="explore-next-heading">Know your way around the tabs?</h2>
+            <p>Next, follow a real change from the first edit to a merged pull request &mdash; with walkthroughs for editing a file and updating a pull request.</p>
+          </div>
+          <a class="btn btn--light" href="contribute.html">
+            How to contribute
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">

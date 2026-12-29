@@ -275,6 +275,11 @@ kbd {
   color: #0a3069;
 }
 
+.btn--small {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
