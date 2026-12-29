@@ -9,7 +9,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/practice.css">
   <script src="js/main.js" defer></script>
+  <script src="js/practice.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -49,19 +51,207 @@
   </header>
 
   <main id="main">
-    <section class="page-shell">
+
+    <!-- ============ Page intro ============ -->
+    <section class="px-hero">
       <div class="container">
-        <div class="stub">
-          <span class="eyebrow">Coming in a later step</span>
-          <h1>Practice</h1>
-          <p>
-            This page will hold the practice simulator, where you can safely edit a file, open a pull
-            request and respond to review feedback &mdash; all in a pretend GitHub that cannot break.
-          </p>
-          <a class="btn btn--secondary" href="index.html">&larr; Back to home</a>
+        <span class="eyebrow">Practice simulator</span>
+        <h1>Practise a pull request without the pressure</h1>
+        <p class="px-hero__lead">
+          A pretend repository, real GitHub button names and zero risk. Fix a typo, open a pull
+          request, handle a reviewer&rsquo;s request and get your change merged &mdash; all right
+          here in your browser.
+        </p>
+        <ul class="px-hero__facts">
+          <li class="px-fact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            No sign-in needed
+          </li>
+          <li class="px-fact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Nothing leaves this page
+          </li>
+          <li class="px-fact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Restart any time
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Simulator ============ -->
+    <section class="px-section" id="simulator" aria-labelledby="simulator-heading">
+      <div class="container">
+        <h2 class="visually-hidden" id="simulator-heading">Practice simulator</h2>
+
+        <div class="px-layout">
+          <!-- Coach -->
+          <aside class="px-coach" aria-label="Practice coach">
+            <div class="px-coach__top">
+              <div class="px-coach__head">
+                <p class="px-coach__eyebrow">Your mission</p>
+                <p class="px-coach__count" id="px-progress-text">Step 1 of 4</p>
+              </div>
+              <div class="px-progress" id="px-progress" role="progressbar" aria-label="Practice progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+                <span class="px-progress__fill" id="px-progress-fill"></span>
+              </div>
+              <ol class="px-missions" id="px-missions">
+                <li class="px-mission is-current"><span class="px-mission__mark" aria-hidden="true">1</span><span>Fix the typo</span></li>
+                <li class="px-mission"><span class="px-mission__mark" aria-hidden="true">2</span><span>Open a pull request</span></li>
+                <li class="px-mission"><span class="px-mission__mark" aria-hidden="true">3</span><span>Update it from feedback</span></li>
+                <li class="px-mission"><span class="px-mission__mark" aria-hidden="true">4</span><span>Get it merged</span></li>
+              </ol>
+            </div>
+            <div class="px-coach__now" id="px-now" aria-live="polite">
+              <p class="px-coach__now-label">Coach says</p>
+              <p class="px-coach__now-title"><strong>Open README.md</strong></p>
+              <p class="px-coach__now-text">
+                Issue #21 is about a typo in README.md. The simulator loads here in a moment &mdash;
+                if it doesn&rsquo;t, make sure JavaScript is turned on.
+              </p>
+            </div>
+            <div class="px-coach__foot">
+              <button class="px-restart" id="px-restart" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M4 12a8 8 0 1 0 2.6-5.9"/>
+                  <path d="M4 4v4.5h4.5"/>
+                </svg>
+                Restart practice
+              </button>
+            </div>
+          </aside>
+
+          <!-- Simulator window -->
+          <div class="px-stage">
+            <div class="px-window" id="px-window">
+              <div class="px-chrome">
+                <span class="px-chrome__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="px-chrome__repo">octo-learn / hello-github</span>
+                <span class="px-chrome__tag">Pretend GitHub</span>
+              </div>
+              <div class="px-screen" id="px-screen">
+                <noscript>
+                  <p class="px-noscript">
+                    The practice simulator needs JavaScript to run. Turn it on for this page and
+                    reload &mdash; everything happens in your browser, and nothing is sent anywhere.
+                  </p>
+                </noscript>
+              </div>
+            </div>
+            <p class="px-stage__note">
+              Everything in this window is pretend: no account, no real repository and nothing sent
+              anywhere. Refreshing the page starts your practice run over.
+            </p>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- ============ Cheat sheet ============ -->
+    <section class="px-section px-section--recap" id="cheat-sheet" aria-labelledby="cheat-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cheat sheet</span>
+          <h2 id="cheat-heading">The same steps, on one card</h2>
+          <p>
+            When you&rsquo;re ready to try a real repository, these are the buttons and words to
+            look for.
+          </p>
+        </div>
+
+        <div class="px-cheat">
+          <div class="px-cheat__card">
+            <span class="px-cheat__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/>
+                <path d="M13.5 6.5l3 3"/>
+              </svg>
+            </span>
+            <h3>1. Edit a file</h3>
+            <p>
+              Open the file, click the pencil <code>Edit file</code>, make the change and click
+              <code>Commit changes&hellip;</code>. Choose <code>Create a new branch for this commit and start a pull request</code>,
+              then click <code>Propose changes</code>.
+            </p>
+            <a href="contribute.html#edit-file">Walkthrough 1: edit a file <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="px-cheat__card px-cheat__card--blue">
+            <span class="px-cheat__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="6" cy="5" r="2.2"/>
+                <circle cx="6" cy="19" r="2.2"/>
+                <circle cx="18" cy="8" r="2.2"/>
+                <path d="M6 7.2v9.6"/>
+                <path d="M18 10.2c0 3.2-2.6 4.8-6 4.8H6"/>
+              </svg>
+            </span>
+            <h3>2. Open a pull request</h3>
+            <p>
+              Check the two branches, write a clear title and a short description, then add
+              <code>Fixes #21</code> on a line of its own so the issue closes on merge. Click
+              <code>Create pull request</code>.
+            </p>
+            <a href="contribute.html#open-pr">Walkthrough 2: open a pull request <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="px-cheat__card px-cheat__card--purple">
+            <span class="px-cheat__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.5"/>
+                <path d="M20 4v4.5h-4.5"/>
+                <path d="M20 12a8 8 0 0 1-13.6 5.7L4 15.5"/>
+                <path d="M4 20v-4.5h4.5"/>
+              </svg>
+            </span>
+            <h3>3. Update it from feedback</h3>
+            <p>
+              Open <code>Files changed</code>, click the <code>&hellip;</code> button (Show options)
+              above the file and choose <code>Edit file</code>. Commit directly to the pull
+              request&rsquo;s branch &mdash; never <code>main</code>.
+            </p>
+            <a href="contribute.html#update-pr">Walkthrough 3: update a pull request <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="px-rule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5"/>
+            <path d="M12 7.5h.01"/>
+          </svg>
+          <p>
+            <strong>The one rule to remember:</strong> a pull request watches the branch it came
+            from. A new commit on that same branch updates it automatically &mdash; no second pull
+            request needed. Commit to <code>main</code> or to a different branch and your fix
+            won&rsquo;t show up there.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Next step ============ -->
+    <section class="px-section px-section--cta" aria-labelledby="px-cta-heading">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band__copy">
+            <h2 id="px-cta-heading">Now see it with real screens</h2>
+            <p>
+              The How to Contribute guide walks through the same steps with annotated mock-ups,
+              hints for when a button is missing, and answers to common worries.
+            </p>
+          </div>
+          <a class="btn btn--light" href="contribute.html">
+            Open How to Contribute
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -91,5 +281,7 @@
       </p>
     </div>
   </footer>
+
+  <dialog class="px-dialog" id="px-dialog" aria-labelledby="px-dialog-title"></dialog>
 </body>
 </html>
