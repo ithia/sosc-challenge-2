@@ -48,7 +48,7 @@ Every page shares the same header, navigation, footer and visual language, and t
 
 ## Try it
 
-There is nothing to install or build.
+The main learning pages require no installation or build step. The AI Git Error Explainer requires Node.js and the setup described below.
 
 **Option 1 — just open it**
 
@@ -95,7 +95,7 @@ Everything happens in your browser: there is no account, no backend and no data 
 
 ## Highlights
 
-- **Zero dependencies** — hand-written HTML, CSS and JavaScript; no frameworks, no build tools, no external fonts, no tracking and no network requests.
+- - **Lightweight front end** — hand-written HTML, CSS and JavaScript, with no frameworks or build tools. The AI error explainer uses a Node.js backend and OpenRouter API.
 - **Beginner-first writing** — short sentences, consistent vocabulary and real GitHub button names throughout.
 - **Interactive everywhere** — a clickable mock repository, a tabbed pull request tour, a quiz, a searchable glossary and a full pull-request simulator.
 - **Thoughtful details** — visible focus styles, keyboard-friendly tabs and dialogs, inline form errors, a skip link on every page and motion that respects `prefers-reduced-motion`.
@@ -157,8 +157,41 @@ A quick note on how it fits together:
 
 ## About this project
 
-Git Navigator was built as a submission for the **SOSC open-source recruitment challenge**. It is a static, front-end-only project: no servers, no data collection, no cookies and no third-party code. Clone the repository (or download it as a ZIP) to explore it, host it on GitHub Pages, or remix the content for your own first-contribution guide.
+Git Navigator was built as a submission for the **SOSC open-source recruitment challenge**. Its main learning pages are static and front-end-only, while the AI Git Error Explainer uses a Node.js backend and OpenRouter API. Clone the repository (or download it as a ZIP) to explore it or host the static pages on GitHub Pages.
 
 ## Disclaimer
 
 This is an independent learning project and is **not affiliated with GitHub, Inc.** The name "GitHub" is used only to describe the platform the guide teaches. All icons and the "octo-learn / hello-github" pretend repository are original and fictional.
+## AI Git Error Explainer
+
+Git Navigator includes an AI-powered error explainer that helps beginners understand and troubleshoot Git and GitHub errors.
+
+Users can paste an error message and receive:
+- A simple explanation of the error.
+- The likely reason it occurred.
+- Step-by-step instructions to fix it.
+
+### Screenshot
+
+![AI Error Explainer](ai-feature.png)
+
+### Running the AI Feature
+
+1. Install [Node.js](https://nodejs.org/).
+
+2. Install the project dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Add your OpenRouter API key to the `.env` file:
+
+   ```env
+   OPENROUTER_API_KEY=your_api_key_here
+   ```
+4. Start the backend server:
+
+   ```bash
+   node server/server.js
+   ```

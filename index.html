@@ -145,7 +145,31 @@
         </aside>
       </div>
     </section>
+<!-- ============ AI Error Explainer ============ -->
+<section class="home-section" id="ai-explainer">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">AI-powered help</span>
+      <h2>Stuck with a Git or GitHub error?</h2>
+      <p>Paste your error below. Our AI assistant will explain what went wrong and how to fix it.</p>
+    </div>
 
+    <div class="ai-explainer">
+      <label for="git-error">Your Git or GitHub error</label>
+      <textarea
+        id="git-error"
+        placeholder="Paste your error message here..."
+        rows="5"
+      ></textarea>
+
+      <button class="btn btn--primary" id="explain-error" type="button">
+        Explain this error
+      </button>
+
+      <div id="ai-result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
     <!-- ============ Where do I go? ============ -->
     <section class="home-section" aria-labelledby="where-heading">
       <div class="container">
@@ -351,5 +375,6 @@
       </p>
     </div>
   </footer>
+  <script src="js/ai-explainer.js" defer></script>
 </body>
 </html>
