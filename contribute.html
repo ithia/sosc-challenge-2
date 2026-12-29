@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How to Contribute — Git Navigator</title>
-  <meta name="description" content="A plain-English walkthrough of contributing on GitHub: editing a file and updating a pull request you already opened.">
+  <meta name="description" content="A plain-English guide to contributing on GitHub: edit a file, open a pull request, update it when a reviewer asks, and understand what happens after the merge.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/contribute.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -49,20 +50,811 @@
   </header>
 
   <main id="main">
-    <section class="page-shell">
+
+    <!-- ============ Page intro ============ -->
+    <section class="ct-hero">
       <div class="container">
-        <div class="stub">
-          <span class="eyebrow">Coming in a later step</span>
-          <h1>How to Contribute</h1>
+        <span class="eyebrow">How to Contribute</span>
+        <h1>From first edit to merged pull request</h1>
+        <p class="ct-hero__lead">
+          A calm, step-by-step guide to making your first contribution on GitHub. You don&rsquo;t need
+          to know Git or the command line &mdash; everything here works in your browser.
+        </p>
+        <nav class="ct-jumps" aria-label="On this page">
+          <a href="#roadmap"><span aria-hidden="true">1</span> The big picture</a>
+          <a href="#edit-file"><span aria-hidden="true">2</span> Edit a file</a>
+          <a href="#open-pr"><span aria-hidden="true">3</span> Open a pull request</a>
+          <a href="#update-pr"><span aria-hidden="true">4</span> Update a pull request</a>
+          <a href="#after-merge"><span aria-hidden="true">5</span> After the merge</a>
+          <a href="#quick-answers"><span aria-hidden="true">6</span> Quick answers</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ Part 1: The big picture ============ -->
+    <section class="ct-section" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Part 1</span>
+          <h2 id="roadmap-heading">Six steps from idea to merged change</h2>
           <p>
-            This page will hold the step-by-step contribution guide, including the two walkthroughs
-            that matter most: editing a file directly on GitHub, and updating a pull request you
-            already opened.
+            Most contributions follow the same path. Steps 1&ndash;4 are yours; steps 5 and 6 are
+            usually done by the project&rsquo;s maintainer.
           </p>
-          <a class="btn btn--secondary" href="index.html">&larr; Back to home</a>
+        </div>
+
+        <ol class="roadmap">
+          <li class="roadmap__step">
+            <span class="who who--you">You</span>
+            <h3 class="roadmap__title">Find a task</h3>
+            <p class="roadmap__text">
+              Look through the <strong>Issues</strong> tab for something you can help with. Labels like
+              <span class="ui">good first issue</span> and <span class="ui">help wanted</span> mark
+              beginner-friendly tasks.
+            </p>
+          </li>
+          <li class="roadmap__step">
+            <span class="who who--you">You</span>
+            <h3 class="roadmap__title">Make the change</h3>
+            <p class="roadmap__text">
+              Edit the file on GitHub and save it with a short <strong>commit message</strong>. If the
+              project isn&rsquo;t yours, GitHub makes your own copy, called a <strong>fork</strong>, as you go.
+            </p>
+          </li>
+          <li class="roadmap__step">
+            <span class="who who--you">You</span>
+            <h3 class="roadmap__title">Open a pull request</h3>
+            <p class="roadmap__text">
+              Say what you changed and why, then ask the project to review it. Every pull request
+              waits on its own branch until it&rsquo;s merged.
+            </p>
+          </li>
+          <li class="roadmap__step">
+            <span class="who who--you">You</span>
+            <h3 class="roadmap__title">Respond to feedback</h3>
+            <p class="roadmap__text">
+              A reviewer may ask for changes, or a check may fail. You fix it by adding another commit
+              to the same branch &mdash; the pull request updates itself.
+            </p>
+          </li>
+          <li class="roadmap__step">
+            <span class="who who--them">Maintainer</span>
+            <h3 class="roadmap__title">Checks and review</h3>
+            <p class="roadmap__text">
+              Automatic <strong>checks</strong> test your change and a maintainer reads it. Green checks
+              plus an approval mean it&rsquo;s ready to go in.
+            </p>
+          </li>
+          <li class="roadmap__step roadmap__step--done">
+            <span class="who who--them">Maintainer</span>
+            <h3 class="roadmap__title">Merge</h3>
+            <p class="roadmap__text">
+              The maintainer joins your change into the project. A linked issue, like
+              <span class="ui">Fixes #21</span>, closes automatically.
+            </p>
+          </li>
+        </ol>
+
+        <div class="ways">
+          <div class="way">
+            <span class="way__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18"/>
+                <path d="M12 3a14 14 0 0 1 0 18"/>
+                <path d="M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <div>
+              <h3>In your browser <span class="way__badge">Start here</span></h3>
+              <p>
+                Do everything on github.com: edit the file, commit and open the pull request in a few
+                clicks. Nothing to install &mdash; and it&rsquo;s what the walkthroughs below use.
+              </p>
+            </div>
+          </div>
+          <div class="way way--computer">
+            <span class="way__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="3" y="4" width="18" height="12" rx="2"/>
+                <path d="M8 20h8"/>
+                <path d="M12 16v4"/>
+              </svg>
+            </span>
+            <div>
+              <h3>On your computer</h3>
+              <p>
+                Later, you can clone the project, edit files in your own app and push commits with Git
+                or GitHub Desktop. The pull request process stays exactly the same.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- ============ Part 2: Edit a file ============ -->
+    <section class="ct-section" id="edit-file" aria-labelledby="edit-file-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Part 2 &middot; Walkthrough 1</span>
+          <h2 id="edit-file-heading">Edit a file on GitHub</h2>
+          <p>
+            This is the change you came to make. In this walkthrough you&rsquo;re fixing a small typo in a
+            project&rsquo;s README. The project isn&rsquo;t yours, so GitHub will quietly make your own copy
+            (a fork) along the way.
+          </p>
+        </div>
+
+        <div class="ct-grid">
+          <div class="ct-steps">
+            <ol class="steps steps--green">
+              <li class="step">
+                <h3 class="step__title">Open the file</h3>
+                <p class="step__text">
+                  On the project&rsquo;s page, click the <strong>Code</strong> tab, then click the file you
+                  want to change &mdash; for example <code>README.md</code>.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Click the pencil icon</h3>
+                <p class="step__text">
+                  At the top right of the file view, click the pencil (its tooltip says
+                  <strong>Edit file</strong>). The first time you do this in someone else&rsquo;s repository,
+                  GitHub asks you to fork it: click <span class="ui">Fork this repository</span>. That
+                  creates your personal copy of the project, and you edit the file there.
+                </p>
+                <p class="step__hint">
+                  <strong>No pencil?</strong> Make sure you&rsquo;re signed in and viewing a file in the
+                  Code tab &mdash; not an issue, a pull request or a settings page.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Make your edit</h3>
+                <p class="step__text">
+                  Change only what the task asks for, and keep the formatting around it &mdash; in
+                  Markdown files, for example, headings start with <code>#</code> and list items with
+                  <code>-</code>. Small and tidy is perfect; you can always add more commits later.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Preview it</h3>
+                <p class="step__text">
+                  Click <span class="ui">Preview</span> above the text box to see how your change will
+                  look once it&rsquo;s saved. Then click <span class="ui">Edit</span> to go back and keep
+                  typing.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Open the commit box</h3>
+                <p class="step__text">
+                  Click <span class="ui">Commit changes&hellip;</span>. A small window appears with a
+                  commit message and two choices for where to save your work.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Write a short commit message</h3>
+                <p class="step__text">
+                  Describe what you changed, for example <code>Fix typo in setup guide</code>. If it
+                  helps, add a longer explanation in the second box &mdash; most of the time a clear
+                  one-line message is enough.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Choose the new-branch option</h3>
+                <p class="step__text">
+                  Keep
+                  <span class="ui ui--wrap">Create a new branch for this commit and start a pull request</span>
+                  selected &mdash; not <span class="ui ui--wrap">Commit directly to the main branch</span>.
+                  Leave the suggested branch name (something like <code>fix-setup-typo</code>) as it is.
+                  A new branch keeps your change separate from the project until someone reviews it.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Click Propose changes</h3>
+                <p class="step__text">
+                  <span class="ui ui--green">Propose changes</span> saves your commit on the new branch
+                  and opens the pull request form. That&rsquo;s the next walkthrough.
+                </p>
+              </li>
+            </ol>
+
+            <p class="ct-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5"/>
+                <path d="M12 7.5h.01"/>
+              </svg>
+              <span>
+                <strong>Already have your own copy (a fork)?</strong> Open the file there instead &mdash;
+                the pencil is in the same place, and you won&rsquo;t be asked to fork again.
+              </span>
+            </p>
+          </div>
+
+          <div class="ct-mocks">
+            <!-- Mock: file view -->
+            <div class="mock mock--green" role="img" aria-label="Mock of a README.md file view. The pencil edit button at the top right is highlighted and marked as step 2.">
+              <div class="mock__bar" aria-hidden="true">
+                <span class="mock__dots"><i></i><i></i><i></i></span>
+                <span>octo-learn / hello-github</span>
+              </div>
+              <div class="mock__body" aria-hidden="true">
+                <div class="mock-file">
+                  <div class="mock-file__head">
+                    <span class="mock-file__name">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 3v5h5"/>
+                      </svg>
+                      README.md
+                    </span>
+                    <span class="mock-file__tools">
+                      <span class="icon-ghost icon-ghost--highlight">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                          <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/>
+                          <path d="M13.5 6.5l3 3"/>
+                        </svg>
+                      </span>
+                      <span class="pin">2</span>
+                    </span>
+                  </div>
+                  <div class="mock-code">
+                    <p># Hello GitHub</p>
+                    <p>A friendly starter project for new contributors.</p>
+                    <p>## Setup guide</p>
+                    <p>1. Install the project.</p>
+                    <p>2. Run it locally.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="mock__caption" aria-hidden="true">The pencil at the top right of the file opens the editor.</p>
+            </div>
+
+            <!-- Mock: commit box -->
+            <div class="mock mock--green" role="img" aria-label="Mock commit box. The commit message says 'Fix typo in setup guide'. The option to create a new branch for this commit and start a pull request is selected, marked step 7, with the branch name fix-setup-typo. A green Propose changes button is marked step 8.">
+              <div class="mock__bar" aria-hidden="true">
+                <span class="mock__dots"><i></i><i></i><i></i></span>
+                <span>Commit changes</span>
+              </div>
+              <div class="mock__body" aria-hidden="true">
+                <div class="mock-field">
+                  <span class="mock-field__label">Commit message <span class="pin">6</span></span>
+                  <div class="mock-input">Fix typo in setup guide</div>
+                </div>
+                <div class="mock-radio">
+                  <span class="mock-radio__dot"></span>
+                  <span>Commit directly to the <code>main</code> branch</span>
+                </div>
+                <div class="mock-radio mock-radio--on">
+                  <span class="mock-radio__dot"></span>
+                  <span>Create a new branch for this commit and start a pull request <span class="pin">7</span></span>
+                </div>
+                <div class="mock-branch">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <circle cx="6" cy="5" r="2.2"/>
+                    <circle cx="6" cy="19" r="2.2"/>
+                    <circle cx="18" cy="8" r="2.2"/>
+                    <path d="M6 7.2v9.6"/>
+                    <path d="M18 10.2c0 3.2-2.6 4.8-6 4.8H6"/>
+                  </svg>
+                  <span>fix-setup-typo</span>
+                </div>
+                <span class="mock-btn">Propose changes <span class="pin">8</span></span>
+              </div>
+              <p class="mock__caption" aria-hidden="true">Keep the new-branch option selected, then click Propose changes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Part 3: Open the pull request ============ -->
+    <section class="ct-section" id="open-pr" aria-labelledby="open-pr-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Part 3 &middot; Walkthrough 2</span>
+          <h2 id="open-pr-heading">Open the pull request</h2>
+          <p>
+            <em>Propose changes</em> takes you straight to the pull request form. A pull request is
+            simply a polite request: &ldquo;Here is a change on my branch &mdash; please review it and
+            merge it into the project.&rdquo;
+          </p>
+        </div>
+
+        <div class="ct-grid">
+          <div class="ct-steps">
+            <ol class="steps">
+              <li class="step">
+                <h3 class="step__title">Check the branches</h3>
+                <p class="step__text">
+                  At the top of the form, the left side is the branch your change should join (usually
+                  <code>main</code>) and the right side is your branch (like
+                  <code>fix-setup-typo</code>). Read it as: &ldquo;merge my branch into main.&rdquo;
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Write a short title</h3>
+                <p class="step__text">
+                  Sum up the change in plain words, for example <strong>Fix typo in setup guide</strong>.
+                  GitHub often fills this in from your commit message; edit it if you can make it clearer.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Describe what and why</h3>
+                <p class="step__text">
+                  In the big box, write two or three plain sentences: what you changed, why it helps,
+                  and how you checked it. If the project shows a template, fill in the sections it
+                  gives you. Clear and honest beats long and fancy.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Link the issue</h3>
+                <p class="step__text">
+                  If you&rsquo;re fixing issue #21, add <span class="ui">Fixes #21</span> on a line of its
+                  own. When your pull request is merged into the project&rsquo;s main branch, GitHub
+                  closes the issue automatically. <code>Closes #21</code> and <code>Resolves #21</code>
+                  do the same job.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Create the pull request</h3>
+                <p class="step__text">
+                  Click <span class="ui ui--green">Create pull request</span>. Not finished yet? Use
+                  the arrow beside the button and choose <strong>Create draft pull request</strong>
+                  instead. Either way, your pull request now has its own Conversation, Commits, Checks
+                  and Files changed tabs.
+                </p>
+              </li>
+            </ol>
+
+            <p class="ct-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5"/>
+                <path d="M12 7.5h.01"/>
+              </svg>
+              <span>
+                <strong>Working from a fork you made earlier?</strong> You might start from the yellow
+                <span class="ui">Compare &amp; pull request</span> banner on the project&rsquo;s Code tab and
+                then click <strong>compare across forks</strong>. It&rsquo;s the same form. If you came
+                from <em>Propose changes</em>, GitHub has already set it up for you.
+              </span>
+            </p>
+          </div>
+
+          <div class="ct-mocks">
+            <!-- Mock: pull request form -->
+            <div class="mock" role="img" aria-label="Mock of the open a pull request form, merging fix-setup-typo into main (step 1). Title: Fix typo in setup guide (step 2). Description explains the fix (step 3) and ends with Fixes #21 (step 4). A green Create pull request button is marked step 5.">
+              <div class="mock__bar" aria-hidden="true">
+                <span class="mock__dots"><i></i><i></i><i></i></span>
+                <span>Open a pull request</span>
+              </div>
+              <div class="mock__body" aria-hidden="true">
+                <div class="mock-compare">
+                  <span>base</span>
+                  <span class="mock-chip">main</span>
+                  <span class="mock-compare__arrow">&larr;</span>
+                  <span>compare</span>
+                  <span class="mock-chip mock-chip--blue">fix-setup-typo</span>
+                  <span class="pin">1</span>
+                </div>
+                <div class="mock-field">
+                  <span class="mock-field__label">Title <span class="pin">2</span></span>
+                  <div class="mock-input">Fix typo in setup guide</div>
+                </div>
+                <div class="mock-field">
+                  <span class="mock-field__label">Description <span class="pin">3</span></span>
+                  <div class="mock-input mock-input--area">
+                    <p>The setup guide spelled &ldquo;receive&rdquo; wrong, which could confuse new contributors. I fixed that line and checked it in Preview.</p>
+                    <p><span class="mock-fix">Fixes #21</span> <span class="pin">4</span></p>
+                  </div>
+                </div>
+                <span class="mock-btn">Create pull request <span class="pin">5</span></span>
+              </div>
+              <p class="mock__caption" aria-hidden="true">A clear title, a short description, Fixes #21 &mdash; then create it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Part 4: Update an existing pull request ============ -->
+    <section class="ct-section" id="update-pr" aria-labelledby="update-pr-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Part 4 &middot; Walkthrough 3</span>
+          <h2 id="update-pr-heading">Update a pull request you already opened</h2>
+          <p>
+            A reviewer asked for a small change, you spotted a mistake, or a check failed. Good news:
+            you never need to open a second pull request.
+          </p>
+        </div>
+
+        <p class="ct-lead">
+          You make the fix on the <strong>same branch</strong> your pull request came from and save it
+          as a new commit. The pull request picks it up by itself &mdash; same number, same discussion,
+          new commit.
+        </p>
+
+        <div class="ct-grid">
+          <div class="ct-steps">
+            <ol class="steps steps--purple">
+              <li class="step">
+                <h3 class="step__title">Open your pull request</h3>
+                <p class="step__text">
+                  Go to the project&rsquo;s <strong>Pull requests</strong> tab and click yours &mdash; for
+                  example, #12 &ldquo;Add a setup checklist to README&rdquo;.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Click the Files changed tab</h3>
+                <p class="step__text">
+                  It lists every file your pull request touches, with your additions in green and
+                  removals in red.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Find the file</h3>
+                <p class="step__text">
+                  Scroll to the file you need to fix. If the pull request changes lots of files, type
+                  part of the file name into the filter box first.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Open the menu and choose Edit file</h3>
+                <p class="step__text">
+                  Above the file, click the three-dots button (its tooltip says
+                  <strong>Show options</strong>), then click <strong>Edit file</strong>.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Make the fix</h3>
+                <p class="step__text">
+                  Change what the reviewer asked for &mdash; nothing more. Want to explain what you
+                  did? You can reply to the reviewer in the <strong>Conversation</strong> tab afterwards.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Write a new commit message</h3>
+                <p class="step__text">
+                  Click <span class="ui">Commit changes&hellip;</span>, describe the fix (for example
+                  <code>Mention the Code tab in the checklist</code>) and make sure
+                  <span class="ui ui--wrap">Commit directly to the add-setup-checklist branch</span>
+                  is selected. That&rsquo;s your pull request&rsquo;s branch &mdash; not <code>main</code>.
+                </p>
+              </li>
+              <li class="step">
+                <h3 class="step__title">Click Commit changes</h3>
+                <p class="step__text">
+                  GitHub adds the commit to your branch and takes you back to the pull request.
+                  That&rsquo;s it &mdash; there&rsquo;s no second pull request to create, and you can update
+                  as many times as you need.
+                </p>
+              </li>
+            </ol>
+
+            <p class="ct-note ct-note--warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 4l9 15.5H3z"/>
+                <path d="M12 10v4"/>
+                <path d="M12 17h.01"/>
+              </svg>
+              <span>
+                <strong>The one rule: commit to the pull request&rsquo;s branch.</strong> A pull request
+                only watches the branch it came from. If you save your fix somewhere else &mdash; like
+                <code>main</code> &mdash; it won&rsquo;t appear in the pull request. Before you commit,
+                check the branch name in the commit box.
+              </span>
+            </p>
+
+            <p class="ct-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5"/>
+                <path d="M12 7.5h.01"/>
+              </svg>
+              <span>
+                <strong>No &ldquo;Edit file&rdquo; in the menu?</strong> Go to the <strong>Code</strong> tab,
+                open the branch dropdown and switch to your pull request&rsquo;s branch. Open the same
+                file, click the pencil and commit to that same branch &mdash; the pull request updates
+                just the same.
+              </span>
+            </p>
+          </div>
+
+          <div class="ct-mocks">
+            <!-- Mock: Edit file menu in Files changed -->
+            <div class="mock mock--purple" role="img" aria-label="Mock of the Files changed tab for pull request 12. Above the README.md file, the three-dots options button is highlighted, marked step 4, and its menu is open with Edit file selected.">
+              <div class="mock__bar" aria-hidden="true">
+                <span class="mock__dots"><i></i><i></i><i></i></span>
+                <span>Pull request #12 &middot; Files changed</span>
+              </div>
+              <div class="mock__body" aria-hidden="true">
+                <div class="mock-file">
+                  <div class="mock-file__head">
+                    <span class="mock-file__name">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 3v5h5"/>
+                      </svg>
+                      README.md
+                    </span>
+                    <span class="mock-file__tools">
+                      <span class="icon-ghost icon-ghost--highlight">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                          <circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+                          <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+                          <circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+                        </svg>
+                      </span>
+                      <span class="pin">4</span>
+                    </span>
+                  </div>
+                  <div class="mock-code">
+                    <p class="is-add">+ ## Setup checklist</p>
+                    <p class="is-add">+ 1. Read this README.</p>
+                  </div>
+                </div>
+                <div class="mock-menu">
+                  <span class="is-active">Edit file</span>
+                </div>
+              </div>
+              <p class="mock__caption" aria-hidden="true">Above the file: click the three dots, then Edit file.</p>
+            </div>
+
+            <!-- Mock: commit box for an update -->
+            <div class="mock mock--purple" role="img" aria-label="Mock commit box for updating pull request 12. Commit message: Mention the Code tab in the checklist. The option to commit directly to the add-setup-checklist branch is selected and marked step 6. The green Commit changes button is marked step 7.">
+              <div class="mock__bar" aria-hidden="true">
+                <span class="mock__dots"><i></i><i></i><i></i></span>
+                <span>Commit changes</span>
+              </div>
+              <div class="mock__body" aria-hidden="true">
+                <div class="mock-field">
+                  <span class="mock-field__label">Commit message</span>
+                  <div class="mock-input">Mention the Code tab in the checklist</div>
+                </div>
+                <div class="mock-radio mock-radio--on">
+                  <span class="mock-radio__dot"></span>
+                  <span>Commit directly to the <code>add-setup-checklist</code> branch <span class="pin">6</span></span>
+                </div>
+                <div class="mock-radio">
+                  <span class="mock-radio__dot"></span>
+                  <span>Create a new branch for this commit and start a pull request</span>
+                </div>
+                <span class="mock-btn">Commit changes <span class="pin">7</span></span>
+              </div>
+              <p class="mock__caption" aria-hidden="true">Keep &ldquo;Commit directly to&hellip;&rdquo; selected so the fix joins your pull request.</p>
+            </div>
+
+            <div class="updates">
+              <p class="updates__title">What updates by itself</p>
+              <ul class="updates__list">
+                <li><span><strong>Conversation</strong> shows &ldquo;You added 1 commit&rdquo; in the timeline.</span></li>
+                <li><span><strong>Commits</strong> lists your new commit at the top.</span></li>
+                <li><span><strong>Checks</strong> start running again on the new commit.</span></li>
+                <li><span><strong>Files changed</strong> shows the latest version of your fix.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Part 5: After the merge ============ -->
+    <section class="ct-section" id="after-merge" aria-labelledby="after-merge-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Part 5</span>
+          <h2 id="after-merge-heading">After you open it: checks, review and merge</h2>
+          <p>
+            Once your pull request is open, the project takes over for a while. Here&rsquo;s what the
+            different signals mean &mdash; and who does what.
+          </p>
+        </div>
+
+        <div class="after-grid">
+          <div class="after-card after-card--yellow">
+            <span class="after-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7.5V12l3 2"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Checks run by themselves</h3>
+              <p>
+                Automatic tests start as soon as you open the pull request, and run again after every
+                update. <strong>Green</strong> means passed, <strong>yellow</strong> means still running,
+                and <strong>red</strong> means something failed.
+              </p>
+              <p>
+                A red check isn&rsquo;t a rejection. Open the <strong>Checks</strong> tab and click
+                <strong>Details</strong> to see what went wrong, then fix it with another commit
+                (Walkthrough 3).
+              </p>
+            </div>
+          </div>
+
+          <div class="after-card after-card--purple">
+            <span class="after-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>A maintainer reviews your work</h3>
+              <p>
+                They may leave comments, approve the change, or request changes. Reply in the
+                <strong>Conversation</strong> tab, and if they ask for something, update the pull
+                request. Waiting a few days for a reply is completely normal.
+              </p>
+            </div>
+          </div>
+
+          <div class="after-card after-card--green">
+            <span class="after-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="6" cy="5" r="2.2"/>
+                <circle cx="6" cy="19" r="2.2"/>
+                <circle cx="18" cy="19" r="2.2"/>
+                <path d="M6 7.2v9.6"/>
+                <path d="M6 8c0 4 2.8 6 6.5 6H18v2.8"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Merged!</h3>
+              <p>
+                When everything is ready, the maintainer clicks <strong>Merge pull request</strong> and
+                then <strong>Confirm merge</strong> (some projects use <em>Squash and merge</em>
+                instead). Your pull request turns purple and your change is part of the project.
+              </p>
+              <p>
+                If your description said <span class="ui">Fixes #21</span>, the issue closes on its
+                own. Only maintainers can merge, so it isn&rsquo;t yours to click &mdash; that&rsquo;s normal.
+              </p>
+            </div>
+          </div>
+
+          <div class="after-card">
+            <span class="after-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="6" cy="5" r="2.2"/>
+                <circle cx="6" cy="19" r="2.2"/>
+                <circle cx="18" cy="8" r="2.2"/>
+                <path d="M6 7.2v9.6"/>
+                <path d="M18 10.2c0 3.2-2.6 4.8-6 4.8H6"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Tidy up</h3>
+              <p>
+                After a merge, a <strong>Delete branch</strong> button may appear on your pull request
+                &mdash; click it to keep things tidy. If you worked on a fork, open your fork&rsquo;s
+                <strong>Code</strong> tab, click <strong>Sync fork</strong> and then
+                <strong>Update branch</strong> to catch up with the original project.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="ct-note after-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5"/>
+            <path d="M12 7.5h.01"/>
+          </svg>
+          <span>
+            <strong>If a pull request is closed without being merged</strong>, it isn&rsquo;t the end of
+            the world. Ask the maintainer what they&rsquo;d like done differently, learn from it, and try
+            another task. Every contributor has pull requests that don&rsquo;t get merged.
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Part 6: Quick answers ============ -->
+    <section class="ct-section" id="quick-answers" aria-labelledby="quick-answers-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Part 6</span>
+          <h2 id="quick-answers-heading">Quick answers to common worries</h2>
+          <p>Short answers to the questions beginners ask most. Click a question to open it.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Do I need to install Git or use the command line?</summary>
+            <div class="faq__body">
+              <p>
+                No. Everything on this page works in your browser. Git, the command line and desktop
+                apps are how people work on a copy of a project on their own computer &mdash; you can
+                learn those later, and the pull request process on GitHub stays the same.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>I can&rsquo;t see the pencil icon. What should I do?</summary>
+            <div class="faq__body">
+              <p>
+                Check that you&rsquo;re signed in and looking at a file in the <strong>Code</strong> tab.
+                If it&rsquo;s still missing, the project may protect its main branch so nobody can edit it
+                directly. Fork the project and make your change in your own copy instead.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>I think I committed to the wrong branch. Is it ruined?</summary>
+            <div class="faq__body">
+              <p>
+                No. Nothing reaches the project&rsquo;s main branch until a maintainer merges your pull
+                request, so you can&rsquo;t break the project from your own copy. If your fix isn&rsquo;t
+                showing in the pull request, make sure you commit to the pull request&rsquo;s own branch
+                (Walkthrough 3). If it landed somewhere else, repeat the edit on the right branch, or
+                open a pull request from the branch where your change lives.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Can I update a pull request more than once?</summary>
+            <div class="faq__body">
+              <p>
+                As many times as you need. Every update is a new commit on the same branch, and
+                nothing is overwritten or lost. Reviewers can see each step in the
+                <strong>Commits</strong> tab and the latest version in <strong>Files changed</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>One of the checks is red. What now?</summary>
+            <div class="faq__body">
+              <p>
+                Open the pull request&rsquo;s <strong>Checks</strong> tab and click <strong>Details</strong>
+                next to the failed check to read its log &mdash; it often names the file or line that
+                caused the problem. Fix it with another commit and the checks run again. If the
+                message doesn&rsquo;t make sense, ask for help in the <strong>Conversation</strong> tab;
+                maintainers expect beginners to ask.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What should I write in the description?</summary>
+            <div class="faq__body">
+              <p>
+                Three short things: what you changed, why it matters, and anything you tested. If it
+                fixes an issue, add <code>Fixes&nbsp;#21</code> on its own line. A clear sentence or two is
+                better than a long paragraph.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Next step ============ -->
+    <section class="ct-cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band__copy">
+            <h2 id="cta-heading">Want to try it with nothing at stake?</h2>
+            <p>Open the Practice simulator: a pretend repository where you can edit a file, open a pull request, get feedback and update it &mdash; all without touching a real project.</p>
+          </div>
+          <a class="btn btn--light" href="practice.html">
+            Try the simulator
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
