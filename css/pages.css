@@ -1,0 +1,614 @@
+/* ============================================================
+   Git Navigator — pages.css
+   Page-specific styles. Right now: the home page and the
+   placeholder cards on the pages that are built in later steps.
+   ============================================================ */
+
+/* ---------- Home: hero ---------- */
+
+.hero {
+  padding: 64px 0 32px;
+  background:
+    radial-gradient(900px 420px at 88% 6%, rgba(9, 105, 218, 0.1), transparent 62%),
+    radial-gradient(700px 380px at 0% 100%, rgba(26, 127, 55, 0.08), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero__badge svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.hero h1 {
+  margin-bottom: 16px;
+}
+
+.hero__lead {
+  max-width: 54ch;
+  margin-bottom: 28px;
+  color: var(--text-muted);
+  font-size: 1.125rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hero__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.hero__visual {
+  display: flex;
+  justify-content: center;
+}
+
+/* The "Your GitHub map" card — a small visual preview of the four sections */
+
+.map-card {
+  width: min(100%, 430px);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.map-card__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.map-card__dots {
+  display: inline-flex;
+  gap: 5px;
+  flex: none;
+}
+
+.map-card__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.map-card__title {
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.map-card__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+}
+
+.map-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.map-row__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.map-row__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.map-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.35;
+}
+
+.map-row__text strong {
+  font-size: 0.94rem;
+}
+
+.map-row__text small {
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.map-row--blue .map-row__icon {
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+}
+
+.map-row--green .map-row__icon {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.map-row--purple .map-row__icon {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.map-row--orange .map-row__icon {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.map-card__foot {
+  margin: 0;
+  padding: 11px 18px;
+  background: var(--surface-muted);
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* ---------- Home: shared section layout ---------- */
+
+.home-section {
+  padding-top: 72px;
+}
+
+.section-head {
+  max-width: 660px;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  margin-bottom: 10px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* ---------- Home: "Where do I go?" cards ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.section-card {
+  --card-accent: var(--blue);
+  --card-soft: var(--blue-soft);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.section-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--card-accent);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+}
+
+.section-card--green {
+  --card-accent: var(--green);
+  --card-soft: var(--green-soft);
+}
+
+.section-card--purple {
+  --card-accent: var(--purple);
+  --card-soft: var(--purple-soft);
+}
+
+.section-card--orange {
+  --card-accent: var(--orange);
+  --card-soft: var(--orange-soft);
+}
+
+.section-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--card-soft);
+  color: var(--card-accent);
+}
+
+.section-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.section-card h3 {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+}
+
+.section-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.section-card__use {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.875rem;
+}
+
+.section-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--card-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.section-card__link span {
+  transition: transform 0.18s ease;
+}
+
+.section-card:hover .section-card__link span {
+  transform: translateX(3px);
+}
+
+/* "The whole of GitHub in one sentence" callout */
+
+.recap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+.recap svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  color: var(--blue);
+}
+
+.recap p {
+  margin: 0;
+}
+
+/* ---------- Home: "Stuck on something?" cards ---------- */
+
+.stuck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stuck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stuck-card:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+}
+
+.stuck-card__q {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.stuck-card__q::before {
+  content: "?";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+.stuck-card__a {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.stuck-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--blue-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.stuck-card__link span {
+  transition: transform 0.18s ease;
+}
+
+.stuck-card:hover .stuck-card__link span {
+  transform: translateX(3px);
+}
+
+/* ---------- Home: "How this site works" steps ---------- */
+
+.path-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.path-step__num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.path-step:nth-child(1) .path-step__num {
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+}
+
+.path-step:nth-child(2) .path-step__num {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.path-step:nth-child(3) .path-step__num {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.path-step h3 {
+  margin: 0;
+}
+
+.path-step p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.path-step a {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.section-note {
+  margin: 20px 0 0;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+/* ---------- Home: closing call-to-action band ---------- */
+
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 30px 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #0a3d91 0%, #0969da 55%, #218bff 100%);
+  box-shadow: var(--shadow-md);
+  color: #fff;
+}
+
+.cta-band__copy {
+  max-width: 60ch;
+}
+
+.cta-band h2 {
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+}
+
+.cta-band p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.98rem;
+}
+
+.cta-band :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Placeholder pages (filled in during later steps) ---------- */
+
+.page-shell {
+  padding-top: 56px;
+}
+
+.stub {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 28px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.stub .eyebrow {
+  margin-bottom: 8px;
+}
+
+.stub h1 {
+  margin-bottom: 12px;
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+}
+
+.stub p {
+  margin-bottom: 22px;
+  color: var(--text-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .hero {
+    padding-top: 40px;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero__visual {
+    justify-content: flex-start;
+  }
+
+  .map-card {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 780px) {
+  .home-section {
+    padding-top: 56px;
+  }
+
+  .path-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .stuck-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 32px 0 20px;
+  }
+
+  .hero__lead {
+    font-size: 1.05rem;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .cta-band {
+    padding: 24px 20px;
+  }
+
+  .cta-band .btn {
+    width: 100%;
+  }
+
+  .stub {
+    padding: 30px 20px;
+  }
+}
